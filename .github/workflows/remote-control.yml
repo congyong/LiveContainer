@@ -42,9 +42,9 @@ jobs:
           xcrun --sdk iphoneos --show-sdk-version
           xcodebuild -list -project LiveContainer.xcodeproj | head -40
 
-      - name: Prepare Dependencies
-        run: |
-          sh .github/prepare_dependencies.sh
+      # NOTE: no "Prepare Dependencies" step any more — upstream dropped .github/prepare_dependencies.sh
+      # together with ZSign/OpenSSL (commit 0f09479 "Switch to Security.framework signer").
+      # Everything else the build needs comes from the git submodules above.
 
       - name: Archive
         id: archive
