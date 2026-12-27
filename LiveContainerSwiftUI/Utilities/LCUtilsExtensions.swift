@@ -70,7 +70,7 @@ extension LCUtils {
         }
         
         try await withUnsafeThrowingContinuation({ c in
-            let progress = signFilesWithZSign(with: filesToSign) { success, error in
+            let progress = signFiles(with: filesToSign) { success, error in
                 if(success) {
                     c.resume()
                     return
@@ -520,7 +520,7 @@ extension LCUtils {
         let sideStoreApp = LCAppModel(appInfo: BuiltInSideStoreAppInfo.shared, delegate: delegate)
         
         Task {
-            try await sideStoreApp.runApp(bundleIdOverride: "builtinSideStore", urlStr: urlStr)
+            try await sideStoreApp.runApp(multitask: false, bundleIdOverride: "builtinSideStore", urlStr: urlStr)
         }
     }
 }
