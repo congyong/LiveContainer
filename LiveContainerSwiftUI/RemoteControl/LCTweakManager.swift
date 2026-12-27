@@ -156,7 +156,7 @@ enum LCTweakManager {
 
         // Same as the UI: add the @executable_path/Frameworks rpath to the dylib
         if name.hasSuffix(".dylib") {
-            LCParseMachO((dest.path as NSString).utf8String, false) { path, header, _, _ in
+            LCParseMachO((dest.path as NSString).utf8String, false) { path, header, _, _, _ in
                 LCPatchAddRPath(path, header)
             }
         }
